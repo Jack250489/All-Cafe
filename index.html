@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;scroll-padding-top:90px;}
@@ -64,6 +66,7 @@ section{padding:100px 7%;}
 .promo-banner{display:flex;max-width:1250px;margin:0 auto;background:var(--verde);color:#fff;overflow:hidden;}
 .promo-img{width:50%;object-fit:cover;}
 .promo-content{width:50%;padding:5%;}
+
 .promo-content h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;}
 .promo-content p{color:#e7e0d6;margin-bottom:2rem;}
 
@@ -110,8 +113,8 @@ footer .logo img{height:90px;}
   .menu-toggle{display:block;z-index:1100;}
 }
 </style>
-<!-- Requiere supabase-config.js en esta misma carpeta. -->
 </head>
+
 <body>
 
 <header class="topbar">
@@ -137,9 +140,9 @@ footer .logo img{height:90px;}
 <section id="destacados">
   <div class="section-title"><h2>Lo que nos hace especiales</h2><p>Un menú diseñado para cada momento de tu día.</p></div>
   <div class="cards-grid">
-    <div class="card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" class="card-img"><div class="card-content"><h3>Bebidas Calientes</h3><p>Café de altura Veracruz-Chiapas, tés turcos y matcha latte.</p><a href="#menu" class="btn btn-dark" onclick="openTab('calientes')">Ver Calientes</a></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" class="card-img"><div class="card-content"><h3>Brunch & Postres</h3><p>Waffles, Chicken Bake y pasteles horneados.</p><a href="#menu" class="btn btn-dark" onclick="openTab('brunch')">Ver Brunch</a></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" class="card-img"><div class="card-content"><h3>Para Comer</h3><p>Hamburguesas artesanales, boneless y dedos de queso.</p><a href="#menu" class="btn btn-dark" onclick="openTab('comer')">Ver Comida</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Bebidas calientes"><div class="card-content"><h3>Bebidas Calientes</h3><p>Café de altura Veracruz-Chiapas, tés turcos y matcha latte.</p><a href="#menu" class="btn btn-dark" onclick="openTab('calientes')">Ver Calientes</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Brunch y postres"><div class="card-content"><h3>Brunch & Postres</h3><p>Waffles, Chicken Bake y pasteles horneados.</p><a href="#menu" class="btn btn-dark" onclick="openTab('brunch')">Ver Brunch</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" class="card-img" alt="Comida"><div class="card-content"><h3>Para Comer</h3><p>Hamburguesas artesanales, boneless y dedos de queso.</p><a href="#menu" class="btn btn-dark" onclick="openTab('comer')">Ver Comida</a></div></div>
   </div>
 </section>
 
@@ -163,7 +166,7 @@ footer .logo img{height:90px;}
 
 <section id="nosotros" style="padding-top:0;">
   <div class="promo-banner">
-    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" class="promo-img">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" class="promo-img" alt="Interior de cafetería">
     <div class="promo-content">
       <h2>Un espacio para compartir</h2>
       <p>En <strong>All Café</strong> los mejores momentos se acompañan de buena comida y excelentes bebidas. Nuestro zorrito y todo el equipo te reciben con la mejor actitud en La Manzanilla de la Paz.</p>
@@ -179,9 +182,9 @@ footer .logo img{height:90px;}
       <h4>Ven a conocernos</h4>
       <p><span class="ico">📍</span> <a id="linkUbi" href="#" target="_blank" rel="noopener"><span id="txtUbi">La Manzanilla de la Paz, Jalisco.</span></a></p>
       <p><span class="ico">📞</span> <a id="linkTel" href="tel:+523330124956">+52 33 3012 4956</a></p>
-      <p><span class="ico">💬</span> <a href="https://wa.me/523330124956" target="_blank">Escríbenos por WhatsApp</a></p>
-      <p><span class="ico">📘</span> <a href="https://www.facebook.com/share/1daLxskyaL/?mibextid=wwXIfr" target="_blank">Síguenos en Facebook</a></p>
-      <p><span class="ico">📷</span> <a href="https://www.instagram.com/allcafelamanzanilla" target="_blank">Síguenos en Instagram</a></p>
+      <p><span class="ico">💬</span> <a href="https://wa.me/523330124956" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+      <p><span class="ico">📘</span> <a href="https://www.facebook.com/share/1daLxskyaL/?mibextid=wwXIfr" target="_blank" rel="noopener">Síguenos en Facebook</a></p>
+      <p><span class="ico">📷</span> <a href="https://www.instagram.com/allcafelamanzanilla" target="_blank" rel="noopener">Síguenos en Instagram</a></p>
       <div class="horarios-list">
         <h5>🕒 Horarios de atención</h5>
         <div id="horariosContainer">Cargando...</div>
@@ -199,14 +202,14 @@ footer .logo img{height:90px;}
 <footer>
   <div class="logo"><img src="logo.jpeg" alt="Logo"><div>All Café</div></div>
   <div class="social-icons">
-    <a href="https://www.facebook.com/share/1daLxskyaL/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
-    <a href="https://www.instagram.com/allcafelamanzanilla" target="_blank"><i class="fab fa-instagram"></i></a>
-    <a href="https://wa.me/523330124956" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.facebook.com/share/1daLxskyaL/?mibextid=wwXIfr" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/allcafelamanzanilla" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/523330124956" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
   </div>
   <p class="copy">© 2024 All Café. Todos los derechos reservados.</p>
 </footer>
 
-<a href="https://wa.me/523330124956?text=Hola%20All%20Caf%C3%A9,%20quiero%20hacer%20un%20pedido" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+<a href="https://wa.me/523330124956?text=Hola%20All%20Caf%C3%A9,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
 
 <div class="modal-overlay" id="adminModal">
   <div class="modal-box">
@@ -214,29 +217,256 @@ footer .logo img{height:90px;}
     <h3>Acceso Administrador</h3>
     <p>Ingresa tus credenciales para administrar.</p>
     <div class="modal-error" id="loginError">Correo o contraseña incorrectos.</div>
-    <div class="modal-field"><label>Correo</label><input type="email" id="loginUser" placeholder="tucorreo@ejemplo.com"></div>
-    <div class="modal-field"><label>Contraseña</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+    <div class="modal-field"><label for="loginUser">Correo</label><input type="email" id="loginUser" placeholder="tucorreo@ejemplo.com"></div>
+    <div class="modal-field"><label for="loginPass">Contraseña</label><input type="password" id="loginPass" placeholder="••••••••"></div>
     <button class="modal-submit" onclick="doLogin()">Iniciar Sesión</button>
   </div>
 </div>
 
 <script type="module">
 import { supabase } from "./supabase-config.js";
-const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-const CATS=['calientes','frias','comer','brunch','cocteles'];
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function renderMenu(data){if(!data)return;CATS.forEach(cat=>{const ul=document.querySelector(`#${cat} .menu-list`);if(ul)ul.innerHTML=(data[cat]||[]).map(it=>`<li><div class="menu-item-header"><span class="menu-item-title">${esc(it.title)}</span><span class="menu-item-price">${esc(it.price)}</span></div><p class="menu-item-desc">${esc(it.desc||'')}</p></li>`).join('');});}
-function renderHorarios(h){const el=document.getElementById('horariosContainer');if(!h||!Object.keys(h).length){el.innerHTML='<p style="font-size:.85rem;color:#80766c;">Horarios no configurados.</p>';return;}el.innerHTML=DIAS.map(d=>{const x=h[d]||{};const horario=(x.apertura&&x.cierre)?`${x.apertura} - ${x.cierre}`:(x.horario||'—');return x.cerrado?`<div class="horario-item cerrado"><span>${d}</span><span>Cerrado</span></div>`:`<div class="horario-item"><strong>${d}</strong><span>${esc(horario)}</span></div>`;}).join('');}
-function applyConfig(c={}){if(c.fotoHero)document.querySelector('.hero').style.background=`linear-gradient(90deg,rgba(25,15,10,.76),rgba(25,15,10,.24)),url("${String(c.fotoHero).replace(/["\\]/g,'')}") center/cover`;if(c.fotoNosotros)document.querySelector('.promo-img').src=c.fotoNosotros;if(c.datoUbi)document.getElementById('txtUbi').textContent=c.datoUbi;const ubiLink=document.getElementById('linkUbi');if(ubiLink){ubiLink.href=c.datoUbiUrl||'#';ubiLink.style.pointerEvents=c.datoUbiUrl?'auto':'none';ubiLink.style.textDecoration=c.datoUbiUrl?'underline':'none';}if(c.datoTel){const a=document.getElementById('linkTel');a.textContent=c.datoTel;a.href='tel:'+c.datoTel.replace(/\D/g,'');}renderHorarios(c.horarios);renderMenu(c.menuData);const old=document.getElementById('promoDinamica');if(old)old.remove();if(c.promoTitle){const p=document.createElement('div');p.id='promoDinamica';p.style.cssText='max-width:1000px;margin:0 auto 30px;padding:24px;background:#d98539;color:#fff;border-radius:8px;text-align:center;';const h=document.createElement('h3');h.textContent=c.promoTitle;h.style.cssText='font-family:Playfair Display,serif;font-size:1.6rem;margin-bottom:.5rem;';const d=document.createElement('p');d.textContent=c.promoDesc||'';p.append(h,d);const sec=document.getElementById('destacados');sec.insertBefore(p,sec.querySelector('.cards-grid'));}}
-async function load(){const {data,error}=await supabase.from('site_config').select('config').eq('id','allcafe').maybeSingle();if(error){console.error(error);document.getElementById('horariosContainer').textContent='No se pudo cargar la información de Supabase.';return;}if(data?.config)applyConfig(data.config);else renderHorarios({});}
+
+const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const CATS = ['calientes','frias','comer','brunch','cocteles'];
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+function renderMenu(data) {
+  console.log("Datos recibidos por renderMenu:", data);
+
+  if (!data || typeof data !== 'object') {
+    console.error("menuData no existe o no es un objeto.");
+    return;
+  }
+
+  CATS.forEach(cat => {
+    const ul = document.querySelector(`#${cat} .menu-list`);
+
+    if (!ul) {
+      console.error("No se encontró el contenedor de menú:", cat);
+      return;
+    }
+
+    const productos = Array.isArray(data[cat]) ? data[cat] : [];
+
+    console.log(`Categoría ${cat}: ${productos.length} productos`);
+
+    ul.innerHTML = productos.map(it => `
+      <li>
+        <div class="menu-item-header">
+          <span class="menu-item-title">${esc(it.title)}</span>
+          <span class="menu-item-price">${esc(it.price)}</span>
+        </div>
+        <p class="menu-item-desc">${esc(it.desc || '')}</p>
+      </li>
+    `).join('');
+  });
+}
+
+function renderHorarios(h) {
+  const el = document.getElementById('horariosContainer');
+
+  if (!el) return;
+
+  if (!h || !Object.keys(h).length) {
+    el.innerHTML = '<p style="font-size:.85rem;color:#80766c;">Horarios no configurados.</p>';
+    return;
+  }
+
+  el.innerHTML = DIAS.map(d => {
+    const x = h[d] || {};
+    const horario = (x.apertura && x.cierre)
+      ? `${x.apertura} - ${x.cierre}`
+      : (x.horario || '—');
+
+    return x.cerrado
+      ? `<div class="horario-item cerrado"><span>${d}</span><span>Cerrado</span></div>`
+      : `<div class="horario-item"><strong>${d}</strong><span>${esc(horario)}</span></div>`;
+  }).join('');
+}
+
+function applyConfig(c = {}) {
+  console.log("Configuración recibida:", c);
+
+  if (c.fotoHero) {
+    document.querySelector('.hero').style.background =
+      `linear-gradient(90deg,rgba(25,15,10,.76),rgba(25,15,10,.24)),url("${String(c.fotoHero).replace(/["\\]/g,'')}") center/cover`;
+  }
+
+  if (c.fotoNosotros) {
+    document.querySelector('.promo-img').src = c.fotoNosotros;
+  }
+
+  if (c.datoUbi) {
+    document.getElementById('txtUbi').textContent = c.datoUbi;
+  }
+
+  const ubiLink = document.getElementById('linkUbi');
+
+  if (ubiLink) {
+    ubiLink.href = c.datoUbiUrl || '#';
+    ubiLink.style.pointerEvents = c.datoUbiUrl ? 'auto' : 'none';
+    ubiLink.style.textDecoration = c.datoUbiUrl ? 'underline' : 'none';
+  }
+
+  if (c.datoTel) {
+    const a = document.getElementById('linkTel');
+    a.textContent = c.datoTel;
+    a.href = 'tel:' + c.datoTel.replace(/\D/g,'');
+  }
+
+  renderHorarios(c.horarios);
+  renderMenu(c.menuData);
+
+  const old = document.getElementById('promoDinamica');
+  if (old) old.remove();
+
+  if (c.promoTitle) {
+    const p = document.createElement('div');
+    p.id = 'promoDinamica';
+    p.style.cssText = 'max-width:1000px;margin:0 auto 30px;padding:24px;background:#d98539;color:#fff;border-radius:8px;text-align:center;';
+
+    const h = document.createElement('h3');
+    h.textContent = c.promoTitle;
+    h.style.cssText = 'font-family:Playfair Display,serif;font-size:1.6rem;margin-bottom:.5rem;';
+
+    const d = document.createElement('p');
+    d.textContent = c.promoDesc || '';
+
+    p.append(h,d);
+
+    const sec = document.getElementById('destacados');
+    sec.insertBefore(p,sec.querySelector('.cards-grid'));
+  }
+}
+
+async function load() {
+  console.log("Iniciando carga de configuración de All Café...");
+
+  try {
+    const { data, error } = await supabase
+      .from('site_config')
+      .select('config')
+      .eq('id','allcafe')
+      .maybeSingle();
+
+    console.log("RESPUESTA SUPABASE:", data);
+    console.log("ERROR SUPABASE:", error);
+
+    if (error) {
+      console.error("Error al consultar Supabase:", error);
+      document.getElementById('horariosContainer').textContent =
+        'No se pudo cargar la información de Supabase.';
+      return;
+    }
+
+    if (!data || !data.config) {
+      console.error("Supabase no devolvió la configuración del sitio.");
+      document.getElementById('horariosContainer').textContent =
+        'No se encontró la configuración del sitio.';
+      return;
+    }
+
+    console.log("MENU DATA:", data.config.menuData);
+    applyConfig(data.config);
+
+  } catch (err) {
+    console.error("Error inesperado al cargar el sitio:", err);
+    document.getElementById('horariosContainer').textContent =
+      'Ocurrió un error al cargar la información.';
+  }
+}
+
 load();
-supabase.channel('allcafe-config').on('postgres_changes',{event:'*',schema:'public',table:'site_config',filter:'id=eq.allcafe'},p=>{if(p.new?.config)applyConfig(p.new.config);}).subscribe();
-window.openTab=function(name){document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById(name)?.classList.add('active');document.querySelectorAll('.tab-btn').forEach(x=>{if(x.getAttribute('onclick')===`openTab('${name}')`)x.classList.add('active');});document.getElementById('menu').scrollIntoView({behavior:'smooth'});};
-window.openAdminModal=()=>document.getElementById('adminModal').classList.add('open');
-window.closeAdminModal=()=>{document.getElementById('adminModal').classList.remove('open');document.getElementById('loginError').style.display='none';};
-window.doLogin=async()=>{const email=document.getElementById('loginUser').value.trim(),password=document.getElementById('loginPass').value,box=document.getElementById('loginError');if(!email||!password){box.textContent='Llena todos los campos.';box.style.display='block';return;}const {error}=await supabase.auth.signInWithPassword({email,password});if(error){box.textContent='No se pudo iniciar sesión. Verifica tu correo y contraseña.';box.style.display='block';return;}location.href='admin.html';};
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navList').classList.toggle('open'));
-document.querySelectorAll('#navList a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navList').classList.remove('open')));
+
+supabase
+  .channel('allcafe-config')
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'site_config',
+      filter: 'id=eq.allcafe'
+    },
+    payload => {
+      console.log("Actualización recibida:", payload);
+
+      if (payload.new?.config) {
+        applyConfig(payload.new.config);
+      }
+    }
+  )
+  .subscribe(status => {
+    console.log("Estado de actualización en tiempo real:", status);
+  });
+
+window.openTab = function(name) {
+  document.querySelectorAll('.tab-pane').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+
+  document.getElementById(name)?.classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach(x => {
+    if (x.getAttribute('onclick') === `openTab('${name}')`) {
+      x.classList.add('active');
+    }
+  });
+
+  document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+};
+
+window.openAdminModal = () => {
+  document.getElementById('adminModal').classList.add('open');
+};
+
+window.closeAdminModal = () => {
+  document.getElementById('adminModal').classList.remove('open');
+  document.getElementById('loginError').style.display = 'none';
+};
+
+window.doLogin = async () => {
+  const email = document.getElementById('loginUser').value.trim();
+  const password = document.getElementById('loginPass').value;
+  const box = document.getElementById('loginError');
+
+  if (!email || !password) {
+    box.textContent = 'Llena todos los campos.';
+    box.style.display = 'block';
+    return;
+  }
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    console.error("Error de inicio de sesión:", error);
+    box.textContent = 'No se pudo iniciar sesión. Verifica tu correo y contraseña.';
+    box.style.display = 'block';
+    return;
+  }
+
+  location.href = 'admin.html';
+};
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('navList').classList.toggle('open');
+});
+
+document.querySelectorAll('#navList a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navList').classList.remove('open');
+  });
+});
 </script>
+
 </body>
 </html>
