@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Café | La Manzanilla de la Paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:90px;}
+body{background:var(--blanco);color:var(--texto);font-family:'Open Sans',sans-serif;line-height:1.6;overflow-x:hidden;}
+:root{--cafe-oscuro:#281810;--cafe-medio:#65442f;--crema:#f7f3eb;--blanco:#fffefa;--naranja-zorro:#d98539;--verde:#263e32;--texto:#302820;--texto-claro:#80766c;}
+
+.topbar{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 6%;z-index:1000;background:rgba(255,254,250,.96);backdrop-filter:blur(14px);box-shadow:0 3px 25px rgba(40,24,16,.07);min-height:80px;}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--cafe-oscuro);font-weight:700;}
+.logo img{height:58px;border-radius:50%;}
+nav ul{display:flex;list-style:none;gap:2.2rem;align-items:center;}
+nav a{color:var(--cafe-oscuro);text-decoration:none;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+nav a:hover{color:var(--naranja-zorro);}
+.admin-access-btn{background:transparent;border:1px solid var(--cafe-oscuro);color:var(--cafe-oscuro);padding:8px 12px;border-radius:4px;font-size:.7rem;font-weight:700;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Open Sans',sans-serif;}
+.admin-access-btn:hover{background:var(--cafe-oscuro);color:#fff;}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;}
+.menu-toggle span{display:block;width:25px;height:2px;background:var(--cafe-oscuro);margin:5px 0;}
+
+.hero{min-height:720px;height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 10%;color:var(--blanco);background:linear-gradient(90deg,rgba(25,15,10,.76),rgba(25,15,10,.24)),url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=2000&q=85') center/cover;}
+.hero h1{max-width:750px;font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.8rem);line-height:1.08;margin-bottom:25px;}
+.hero p{max-width:520px;font-size:1.1rem;line-height:1.9;color:#f3eae0;margin-bottom:2rem;}
+
+.btn{display:inline-block;font-weight:700;border-radius:4px;padding:15px 30px;font-size:.8rem;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:.3s;}
+.btn-primary{background:var(--naranja-zorro);color:#fff;}
+.btn-primary:hover{background:var(--cafe-medio);}
+.btn-outline{border:1px solid #fff;color:#fff;background:transparent;}
+.btn-outline:hover{background:#fff;color:var(--cafe-oscuro);}
+.btn-dark{background:var(--cafe-oscuro);color:#fff;}
+section{padding:100px 7%;}
+.section-title{text-align:center;margin-bottom:55px;}
+.section-title h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--cafe-oscuro);}
+.section-title p{font-size:.95rem;color:var(--texto-claro);}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:1350px;gap:25px;margin:0 auto;}
+.card{border-radius:8px;background:var(--crema);display:flex;flex-direction:column;overflow:hidden;}
+.card-img{height:260px;width:100%;object-fit:cover;}
+.card-content{padding:28px;display:flex;flex-direction:column;flex-grow:1;}
+.card-content h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--cafe-oscuro);margin-bottom:.5rem;}
+.card-content p{line-height:1.8;font-size:.9rem;color:var(--texto-claro);margin-bottom:1.5rem;flex-grow:1;}
+
+#menu{background:var(--crema);}
+.menu-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:35px;}
+.tab-btn{background:#fff;border:1px solid #ded5c9;color:var(--cafe-oscuro);padding:13px 20px;font-size:.78rem;font-weight:600;text-transform:uppercase;cursor:pointer;}
+.tab-btn.active,.tab-btn:hover{background:var(--cafe-oscuro);color:#fff;}
+.menu-content{max-width:1150px;margin:0 auto;background:#fff;padding:clamp(20px,4vw,55px);border-radius:7px;}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+.menu-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:25px 55px;}
+.menu-list li{border-bottom:1px solid #eee8df;padding-bottom:18px;}
+.menu-item-header{display:flex;justify-content:space-between;gap:10px;}
+.menu-item-title{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:700;color:var(--cafe-oscuro);}
+.menu-item-price{color:#a45e28;font-weight:700;white-space:nowrap;}
+.menu-item-desc{font-size:.84rem;color:#82786e;}
+
+.promo-banner{display:flex;max-width:1250px;margin:0 auto;background:var(--verde);color:#fff;overflow:hidden;}
+.promo-img{width:50%;object-fit:cover;}
+.promo-content{width:50%;padding:5%;}
+.promo-content h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;}
+.promo-content p{color:#e7e0d6;margin-bottom:2rem;}
+
+#contacto{background:var(--crema);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1150px;margin:0 auto;background:#fff;padding:clamp(20px,4vw,55px);}
+.contact-info h4{font-family:'Playfair Display',serif;font-size:2rem;color:var(--cafe-oscuro);margin-bottom:1.5rem;}
+.contact-info p{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem;color:var(--texto-claro);}
+.contact-info a{color:var(--naranja-zorro);text-decoration:none;}
+.horarios-list{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #e8e0d6;}
+.horarios-list h5{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--cafe-oscuro);margin-bottom:1rem;}
+.horario-item{display:flex;justify-content:space-between;font-size:.85rem;padding:.4rem 0;color:var(--texto-claro);}
+.horario-item strong{color:var(--cafe-oscuro);}
+.horario-item.cerrado{color:#c0392b;font-weight:600;}
+
+form{display:grid;gap:1.2rem;}
+.field input,.field textarea{width:100%;padding:16px;background:#faf8f3;border:1px solid #e8e0d6;font-family:'Open Sans',sans-serif;}
+.field textarea{min-height:120px;}
+
+footer{text-align:center;background:var(--cafe-oscuro);padding:65px 5%;color:#fff;}
+footer .logo{color:#fff;justify-content:center;flex-direction:column;margin-bottom:1.5rem;font-size:1.5rem;}
+footer .logo img{height:90px;}
+.social-icons{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.5rem;}
+.social-icons a{color:#fff;width:45px;height:45px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.whatsapp-float{position:fixed;bottom:25px;right:25px;width:62px;height:62px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;text-decoration:none;z-index:999;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(20,12,8,.75);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fff;width:100%;max-width:400px;border-radius:12px;padding:32px;position:relative;}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px;}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;}
+.modal-field{margin-bottom:14px;}
+.modal-field input{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;}
+.modal-submit{width:100%;background:var(--cafe-oscuro);color:#fff;border:none;padding:14px;font-weight:700;cursor:pointer;}
+.modal-error{color:#c0392b;font-size:.8rem;margin-bottom:10px;display:none;}
+
+@media(max-width:900px){
+  .menu-list,.contact-wrap,.cards-grid{grid-template-columns:1fr;}
+  .promo-banner{flex-direction:column;}
+  .promo-img,.promo-content{width:100%;}
+}
+@media(max-width:768px){
+  nav ul{position:fixed;inset:0 0 0 auto;width:80%;background:#fff;flex-direction:column;justify-content:center;gap:2rem;transform:translateX(100%);transition:.4s;z-index:1000;}
+  nav ul.open{transform:translateX(0);}
+  .menu-toggle{display:block;z-index:1100;}
+}
+</style>
+<!-- Requiere supabase-config.js en esta misma carpeta. -->
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo"><img src="logo.jpeg" alt="Logo"> All Café</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><button class="admin-access-btn" onclick="openAdminModal()"><i class="fas fa-lock"></i> Admin</button></li>
+    </ul>
+  </nav>
+  <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>Momentos que saben a café</h1>
+  <p>Descubre un espacio acogedor en La Manzanilla de la Paz. Desde clásicos espressos hasta deliciosos brunches y coctelería.</p>
+  <a href="#menu" class="btn btn-outline">Explorar Menú</a>
+</section>
+
+<section id="destacados">
+  <div class="section-title"><h2>Lo que nos hace especiales</h2><p>Un menú diseñado para cada momento de tu día.</p></div>
+  <div class="cards-grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" class="card-img"><div class="card-content"><h3>Bebidas Calientes</h3><p>Café de altura Veracruz-Chiapas, tés turcos y matcha latte.</p><a href="#menu" class="btn btn-dark" onclick="openTab('calientes')">Ver Calientes</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" class="card-img"><div class="card-content"><h3>Brunch & Postres</h3><p>Waffles, Chicken Bake y pasteles horneados.</p><a href="#menu" class="btn btn-dark" onclick="openTab('brunch')">Ver Brunch</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" class="card-img"><div class="card-content"><h3>Para Comer</h3><p>Hamburguesas artesanales, boneless y dedos de queso.</p><a href="#menu" class="btn btn-dark" onclick="openTab('comer')">Ver Comida</a></div></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="section-title"><h2>Nuestro Menú</h2><p>Selecciona una categoría para ver nuestros productos.</p></div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="openTab('calientes')">Bebidas Calientes</button>
+    <button class="tab-btn" onclick="openTab('frias')">Bebidas Frías</button>
+    <button class="tab-btn" onclick="openTab('comer')">Para Comer</button>
+    <button class="tab-btn" onclick="openTab('brunch')">Brunch & Postres</button>
+    <button class="tab-btn" onclick="openTab('cocteles')">Coctelería & Vinos</button>
+  </div>
+  <div class="menu-content">
+    <div id="calientes" class="tab-pane active"><ul class="menu-list"></ul></div>
+    <div id="frias" class="tab-pane"><ul class="menu-list"></ul></div>
+    <div id="comer" class="tab-pane"><ul class="menu-list"></ul></div>
+    <div id="brunch" class="tab-pane"><ul class="menu-list"></ul></div>
+    <div id="cocteles" class="tab-pane"><ul class="menu-list"></ul></div>
+  </div>
+</section>
+
+<section id="nosotros" style="padding-top:0;">
+  <div class="promo-banner">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" class="promo-img">
+    <div class="promo-content">
+      <h2>Un espacio para compartir</h2>
+      <p>En <strong>All Café</strong> los mejores momentos se acompañan de buena comida y excelentes bebidas. Nuestro zorrito y todo el equipo te reciben con la mejor actitud en La Manzanilla de la Paz.</p>
+      <a href="#contacto" class="btn btn-primary">Visítanos</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-title"><h2>Contacto y Ubicación</h2><p>Estamos listos para atenderte.</p></div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h4>Ven a conocernos</h4>
+      <p><span class="ico">📍</span> <a id="linkUbi" href="#" target="_blank" rel="noopener"><span id="txtUbi">La Manzanilla de la Paz, Jalisco.</span></a></p>
+      <p><span class="ico">📞</span> <a id="linkTel" href="tel:+523330124956">+52 33 3012 4956</a></p>
+      <p><span class="ico">💬</span> <a href="https://wa.me/523330124956" target="_blank">Escríbenos por WhatsApp</a></p>
+      <p><span class="ico">📘</span> <a href="https://www.facebook.com/share/1daLxskyaL/?mibextid=wwXIfr" target="_blank">Síguenos en Facebook</a></p>
+      <p><span class="ico">📷</span> <a href="https://www.instagram.com/allcafelamanzanilla" target="_blank">Síguenos en Instagram</a></p>
+      <div class="horarios-list">
+        <h5>🕒 Horarios de atención</h5>
+        <div id="horariosContainer">Cargando...</div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();this.reset();alert('¡Gracias! Te contactaremos pronto.');">
+      <div class="field"><input type="text" placeholder="Tu Nombre" required></div>
+      <div class="field"><input type="email" placeholder="Tu Correo" required></div>
+      <div class="field"><textarea placeholder="¿En qué te podemos ayudar?" required></textarea></div>
+      <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><img src="logo.jpeg" alt="Logo"><div>All Café</div></div>
+  <div class="social-icons">
+    <a href="https://www.facebook.com/share/1daLxskyaL/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/allcafelamanzanilla" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/523330124956" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <p class="copy">© 2024 All Café. Todos los derechos reservados.</p>
+</footer>
+
+<a href="https://wa.me/523330124956?text=Hola%20All%20Caf%C3%A9,%20quiero%20hacer%20un%20pedido" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAdminModal()">✕</button>
+    <h3>Acceso Administrador</h3>
+    <p>Ingresa tus credenciales para administrar.</p>
+    <div class="modal-error" id="loginError">Correo o contraseña incorrectos.</div>
+    <div class="modal-field"><label>Correo</label><input type="email" id="loginUser" placeholder="tucorreo@ejemplo.com"></div>
+    <div class="modal-field"><label>Contraseña</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+    <button class="modal-submit" onclick="doLogin()">Iniciar Sesión</button>
+  </div>
+</div>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const CATS=['calientes','frias','comer','brunch','cocteles'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderMenu(data){if(!data)return;CATS.forEach(cat=>{const ul=document.querySelector(`#${cat} .menu-list`);if(ul)ul.innerHTML=(data[cat]||[]).map(it=>`<li><div class="menu-item-header"><span class="menu-item-title">${esc(it.title)}</span><span class="menu-item-price">${esc(it.price)}</span></div><p class="menu-item-desc">${esc(it.desc||'')}</p></li>`).join('');});}
+function renderHorarios(h){const el=document.getElementById('horariosContainer');if(!h||!Object.keys(h).length){el.innerHTML='<p style="font-size:.85rem;color:#80766c;">Horarios no configurados.</p>';return;}el.innerHTML=DIAS.map(d=>{const x=h[d]||{};const horario=(x.apertura&&x.cierre)?`${x.apertura} - ${x.cierre}`:(x.horario||'—');return x.cerrado?`<div class="horario-item cerrado"><span>${d}</span><span>Cerrado</span></div>`:`<div class="horario-item"><strong>${d}</strong><span>${esc(horario)}</span></div>`;}).join('');}
+function applyConfig(c={}){if(c.fotoHero)document.querySelector('.hero').style.background=`linear-gradient(90deg,rgba(25,15,10,.76),rgba(25,15,10,.24)),url("${String(c.fotoHero).replace(/["\\]/g,'')}") center/cover`;if(c.fotoNosotros)document.querySelector('.promo-img').src=c.fotoNosotros;if(c.datoUbi)document.getElementById('txtUbi').textContent=c.datoUbi;const ubiLink=document.getElementById('linkUbi');if(ubiLink){ubiLink.href=c.datoUbiUrl||'#';ubiLink.style.pointerEvents=c.datoUbiUrl?'auto':'none';ubiLink.style.textDecoration=c.datoUbiUrl?'underline':'none';}if(c.datoTel){const a=document.getElementById('linkTel');a.textContent=c.datoTel;a.href='tel:'+c.datoTel.replace(/\D/g,'');}renderHorarios(c.horarios);renderMenu(c.menuData);const old=document.getElementById('promoDinamica');if(old)old.remove();if(c.promoTitle){const p=document.createElement('div');p.id='promoDinamica';p.style.cssText='max-width:1000px;margin:0 auto 30px;padding:24px;background:#d98539;color:#fff;border-radius:8px;text-align:center;';const h=document.createElement('h3');h.textContent=c.promoTitle;h.style.cssText='font-family:Playfair Display,serif;font-size:1.6rem;margin-bottom:.5rem;';const d=document.createElement('p');d.textContent=c.promoDesc||'';p.append(h,d);const sec=document.getElementById('destacados');sec.insertBefore(p,sec.querySelector('.cards-grid'));}}
+async function load(){const {data,error}=await supabase.from('site_config').select('config').eq('id','allcafe').maybeSingle();if(error){console.error(error);document.getElementById('horariosContainer').textContent='No se pudo cargar la información de Supabase.';return;}if(data?.config)applyConfig(data.config);else renderHorarios({});}
+load();
+supabase.channel('allcafe-config').on('postgres_changes',{event:'*',schema:'public',table:'site_config',filter:'id=eq.allcafe'},p=>{if(p.new?.config)applyConfig(p.new.config);}).subscribe();
+window.openTab=function(name){document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById(name)?.classList.add('active');document.querySelectorAll('.tab-btn').forEach(x=>{if(x.getAttribute('onclick')===`openTab('${name}')`)x.classList.add('active');});document.getElementById('menu').scrollIntoView({behavior:'smooth'});};
+window.openAdminModal=()=>document.getElementById('adminModal').classList.add('open');
+window.closeAdminModal=()=>{document.getElementById('adminModal').classList.remove('open');document.getElementById('loginError').style.display='none';};
+window.doLogin=async()=>{const email=document.getElementById('loginUser').value.trim(),password=document.getElementById('loginPass').value,box=document.getElementById('loginError');if(!email||!password){box.textContent='Llena todos los campos.';box.style.display='block';return;}const {error}=await supabase.auth.signInWithPassword({email,password});if(error){box.textContent='No se pudo iniciar sesión. Verifica tu correo y contraseña.';box.style.display='block';return;}location.href='admin.html';};
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navList').classList.toggle('open'));
+document.querySelectorAll('#navList a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navList').classList.remove('open')));
+</script>
+</body>
+</html>
