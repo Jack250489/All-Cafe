@@ -90,7 +90,7 @@ body{background:#f4f6f8;color:#1c1c1c;padding:20px;padding-bottom:80px;}
 
     <!-- MENÚ -->
     <div id="sec-menu" class="panel-section">
-      <h2>Administrar Menú</h2><p class="sub">Agrega, edita o elimina productos dentro de cualquiera de las cinco categorías. Los cambios se publican al guardarlos.</p>
+      <h2>Administrar Menú</h2><p class="sub">Agrega, edita o elimina productos dentro de cualquiera de las seis categorías. Los cambios se publican al guardarlos.</p>
       <h3 style="margin-bottom:10px;font-size:1rem;">➕ Agregar producto nuevo</h3>
       <div class="form-group">
         <label>Categoría</label>
@@ -98,6 +98,7 @@ body{background:#f4f6f8;color:#1c1c1c;padding:20px;padding-bottom:80px;}
           <option value="calientes">Bebidas Calientes</option>
           <option value="frias">Bebidas Frías</option>
           <option value="comer">Para Comer</option>
+          <option value="desayunos">Desayunos</option>
           <option value="brunch">Brunch & Postres</option>
           <option value="cocteles">Coctelería & Vinos</option>
         </select>
@@ -148,12 +149,13 @@ body{background:#f4f6f8;color:#1c1c1c;padding:20px;padding-bottom:80px;}
 <script type="module">
 import { supabase } from "./supabase-config.js";
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-const CATS={calientes:'Bebidas Calientes',frias:'Bebidas Frías',comer:'Para Comer',brunch:'Brunch & Postres',cocteles:'Coctelería & Vinos'};
+const CATS={calientes:'Bebidas Calientes',frias:'Bebidas Frías',comer:'Para Comer',desayunos:'Desayunos',brunch:'Brunch & Postres',cocteles:'Coctelería & Vinos'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let MENU={},HORARIOS={},CFG={};
 const alertMsg=m=>alert(m);
 async function init(){const {data:{session}}=await supabase.auth.getSession();if(!session){location.href='index.html';return;}document.getElementById('userBadge').textContent=session.user.email||'Administración';await cargarDatos();supabase.auth.onAuthStateChange((e,s)=>{if(!s)location.href='index.html';});}
-async function cargarDatos(){document.getElementById('loadingBanner').style.display='block';try{const {data,error}=await supabase.from('site_config').select('config').eq('id','allcafe').maybeSingle();if(error)throw error;CFG=data?.config||{};const c=CFG;['fotoHero','fotoNosotros','promoTitle','promoDesc','datoTel','datoUbi','datoUbiUrl'].forEach(id=>{const el=document.getElementById(id);if(el&&c[id])el.value=c[id];});MENU=c.menuData||{calientes:[],frias:[],comer:[],brunch:[],cocteles:[]};HORARIOS=c.horarios||{};}catch(e){console.error(e);alertMsg('Error al cargar Supabase: '+e.message);}finally{document.getElementById('loadingBanner').style.display='none';}}
+async function cargarDatos(){document.getElementById('loadingBanner').style.display='block';try{const {data,error}=await supabase.from('site_config').select('config').eq('id','allcafe').maybeSingle();if(error)throw error;CFG=data?.config||{};const c=CFG;['fotoHero','fotoNosotros','promoTitle','promoDesc','datoTel','datoUbi','datoUbiUrl'].forEach(id=>{const el=document.getElementById(id);if(el&&c[id])el.value=c[id];});MENU=c.menuData||{calientes:[],frias:[],comer:[],desayunos:[],brunch:[],cocteles:[]};
+['calientes','frias','comer','desayunos','brunch','cocteles'].forEach(cat=>{if(!Array.isArray(MENU[cat]))MENU[cat]=[];});HORARIOS=c.horarios||{};}catch(e){console.error(e);alertMsg('Error al cargar Supabase: '+e.message);}finally{document.getElementById('loadingBanner').style.display='none';}}
 async function save(updates){try{const merged={...CFG,...updates};const {error}=await supabase.from('site_config').upsert({id:'allcafe',config:merged,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;CFG=merged;alertMsg('✅ Guardado en Supabase.');return true;}catch(e){console.error(e);alertMsg('❌ Error al guardar: '+e.message);return false;}}
 window.showSection=s=>{document.getElementById('homeView').style.display='none';document.getElementById('editViews').style.display='block';document.querySelectorAll('.panel-section').forEach(x=>x.classList.remove('active'));document.getElementById('sec-'+s).classList.add('active');if(s==='menu')renderFullMenuEditor();if(s==='horarios')renderDiasEditor();};
 window.goHome=()=>{document.getElementById('homeView').style.display='block';document.getElementById('editViews').style.display='none';};
