@@ -149,6 +149,7 @@ footer .logo img{height:90px;}
     <button class="tab-btn active" onclick="openTab('calientes')">Bebidas Calientes</button>
     <button class="tab-btn" onclick="openTab('frias')">Bebidas Frías</button>
     <button class="tab-btn" onclick="openTab('comer')">Para Comer</button>
+    <button class="tab-btn" onclick="openTab('desayunos')">Desayunos</button>
     <button class="tab-btn" onclick="openTab('brunch')">Brunch & Postres</button>
     <button class="tab-btn" onclick="openTab('cocteles')">Coctelería & Vinos</button>
   </div>
@@ -156,6 +157,7 @@ footer .logo img{height:90px;}
     <div id="calientes" class="tab-pane active"><ul class="menu-list"></ul></div>
     <div id="frias" class="tab-pane"><ul class="menu-list"></ul></div>
     <div id="comer" class="tab-pane"><ul class="menu-list"></ul></div>
+    <div id="desayunos" class="tab-pane"><ul class="menu-list"></ul></div>
     <div id="brunch" class="tab-pane"><ul class="menu-list"></ul></div>
     <div id="cocteles" class="tab-pane"><ul class="menu-list"></ul></div>
   </div>
@@ -223,7 +225,7 @@ footer .logo img{height:90px;}
 <script type="module">
 import { supabase } from "./supabase-config.js";
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-const CATS=['calientes','frias','comer','brunch','cocteles'];
+const CATS=['calientes','frias','comer','desayunos','brunch','cocteles'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderMenu(data){if(!data)return;CATS.forEach(cat=>{const ul=document.querySelector(`#${cat} .menu-list`);if(ul)ul.innerHTML=(data[cat]||[]).map(it=>`<li><div class="menu-item-header"><span class="menu-item-title">${esc(it.title)}</span><span class="menu-item-price">${esc(it.price)}</span></div><p class="menu-item-desc">${esc(it.desc||'')}</p></li>`).join('');});}
 function renderHorarios(h){const el=document.getElementById('horariosContainer');if(!h||!Object.keys(h).length){el.innerHTML='<p style="font-size:.85rem;color:#80766c;">Horarios no configurados.</p>';return;}el.innerHTML=DIAS.map(d=>{const x=h[d]||{};const horario=(x.apertura&&x.cierre)?`${x.apertura} - ${x.cierre}`:(x.horario||'—');return x.cerrado?`<div class="horario-item cerrado"><span>${d}</span><span>Cerrado</span></div>`:`<div class="horario-item"><strong>${d}</strong><span>${esc(horario)}</span></div>`;}).join('');}
